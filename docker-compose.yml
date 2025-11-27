@@ -1,13 +1,17 @@
 networks:
   portfolio_network:
+    name: yashvant_portfolio_network
     driver: bridge
 
 volumes:
   app_data:
+    name: yashvant_portfolio_data
 
 services:
   web:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
     container_name: yashvant_portfolio
     ports:
       - "80:80"
